@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAS 时间序列考试训练系统</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">TS</div>
+        <div>
+          <strong>SAS 时间序列</strong>
+          <span>考试训练系统</span>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span>总览</button>
+        <button class="nav-item" data-view="library"><span>☷</span>程序库</button>
+        <button class="nav-item" data-view="quiz"><span>⚡</span>随机测试</button>
+        <button class="nav-item" data-view="mistakes"><span>!</span>错题本</button>
+        <button class="nav-item" data-view="repairs"><span>↔</span>代码修正</button>
+      </nav>
+      <div class="chapter-nav">
+        <div class="section-label">章节目录</div>
+        <div id="chapterList"></div>
+      </div>
+      <div class="sidebar-foot">
+        <div class="progress-line"><span id="sidebarProgressText">0 / 114 题</span><strong id="sidebarScore">0%</strong></div>
+        <div class="progress-track"><div id="sidebarProgressBar"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button" id="menuToggle" aria-label="切换目录">☰</button>
+        <div class="topbar-title">
+          <h1 id="viewTitle">复习总览</h1>
+          <p id="viewSubtitle">53个程序 · 9章知识 · 程序与结果双重训练</p>
+        </div>
+        <div class="exam-chip"><span>考试</span><strong>下周三</strong></div>
+      </header>
+
+      <section id="dashboardView" class="view active"></section>
+      <section id="libraryView" class="view"></section>
+      <section id="quizView" class="view"></section>
+      <section id="mistakesView" class="view"></section>
+      <section id="repairsView" class="view"></section>
+    </main>
+  </div>
+
+  <dialog id="programDialog" class="program-dialog">
+    <div class="dialog-head">
+      <div><span id="dialogChapter" class="eyebrow"></span><h2 id="dialogTitle"></h2></div>
+      <button class="icon-button" id="closeDialog" aria-label="关闭">×</button>
+    </div>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="app-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
